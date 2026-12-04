@@ -38,9 +38,6 @@ pub trait DatabaseService: Send + Sync {
     /// List all endpoints with type and active status
     async fn list_endpoints(&self) -> Result<Vec<EndpointRow>>;
 
-    /// Get a single endpoint by ID
-    async fn get_endpoint(&self, id: i64) -> Result<EndpointRow>;
-
     /// Create a new endpoint
     ///
     /// # Arguments

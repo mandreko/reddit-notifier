@@ -149,15 +149,6 @@ impl DatabaseService for MockDatabaseService {
         Ok(endpoints.clone())
     }
 
-    async fn get_endpoint(&self, id: i64) -> Result<EndpointRow> {
-        let endpoints = self.endpoints.lock().unwrap();
-        endpoints
-            .iter()
-            .find(|e| e.id == id)
-            .cloned()
-            .ok_or_else(|| anyhow!("Endpoint not found: {}", id))
-    }
-
     async fn create_endpoint(
         &self,
         kind: &str,
